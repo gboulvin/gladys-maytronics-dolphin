@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1fb6e5"/>
+      <stop offset="1" stop-color="#0a4f8f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#water)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="4">
+    <path d="M0 330 q50 -26 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0"/>
+    <path d="M0 380 q50 -26 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0"/>
+    <path d="M0 430 q50 -26 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0"/>
+  </g>
+  <!-- the robot, seen from above -->
+  <g transform="translate(560 120)">
+    <rect x="-90" y="10" width="40" height="150" rx="14" fill="#07263f"/>
+    <rect x="50" y="10" width="40" height="150" rx="14" fill="#07263f"/>
+    <rect x="-70" y="-10" width="140" height="190" rx="30" fill="#ffd23f"/>
+    <rect x="-46" y="14" width="92" height="64" rx="14" fill="#07263f" fill-opacity="0.85"/>
+    <circle cx="0" cy="130" r="22" fill="#ffffff"/>
+    <circle cx="0" cy="130" r="9" fill="#1fb6e5"/>
+    <path d="M0 -10 q0 -50 40 -70" fill="none" stroke="#07263f" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <text x="50" y="230" font-family="Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#ffffff">Maytronics</text>
+  <text x="50" y="320" font-family="Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#ffd23f">Dolphin</text>
+  <text x="54" y="372" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#ffffff" fill-opacity="0.9">MyDolphin Plus pool robot</text>
+</svg>
