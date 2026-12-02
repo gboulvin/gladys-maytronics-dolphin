@@ -13,5 +13,19 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Maytronics Dolphin integration, created from the Gladys JavaScript template.
+- Dolphin pool robot device (MyDolphin Plus cloud account): cleaning switch, time left, error code, LED and Wi-Fi signal.
+- Scene triggers: robot state changed, cleaning finished, robot error.
+- Scene actions: start a cleaning cycle, stop the robot, bring it to the edge, refresh its status.
+- "Pool robot" dashboard widget with start, stop and pick-up buttons.
+- "Test the connection" button in the configuration.
+- Manifest texts and documentation in English, French, German and Spanish; new cover image.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1): no bump needed.
+
+### Removed
+
+- The template demo devices (weather station, switch, light, plug, motion sensor, camera), their Open-Meteo driver, demo scene entries, widget, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-maytronics-dolphin/commits/main

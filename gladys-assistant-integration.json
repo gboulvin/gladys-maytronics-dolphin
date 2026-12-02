@@ -3,177 +3,599 @@
   "type": "device",
   "name": "Maytronics Dolphin",
   "description": {
-    "en": "Robots de piscine Dolphin (MyDolphin Plus)",
-    "fr": "Intégration Maytronics Dolphin pour Gladys Assistant.",
-    "de": "Maytronics Dolphin-Integration für Gladys Assistant.",
-    "es": "Integración de Maytronics Dolphin para Gladys Assistant."
+    "en": "Control your Maytronics Dolphin pool robot from MyDolphin Plus",
+    "fr": "Pilotez votre robot de piscine Maytronics Dolphin (MyDolphin Plus)",
+    "de": "Steuern Sie Ihren Maytronics-Dolphin-Poolroboter (MyDolphin Plus)",
+    "es": "Controle su robot de piscina Maytronics Dolphin (MyDolphin Plus)"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-maytronics-dolphin:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-maytronics-dolphin/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "MyDolphin Plus account",
+        "fr": "Compte MyDolphin Plus",
+        "de": "MyDolphin-Plus-Konto",
+        "es": "Cuenta MyDolphin Plus"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the email and password of your MyDolphin Plus app account. An account that only signs in with a one-time code needs a password first: see the documentation.",
+        "fr": "Connectez-vous avec l'e-mail et le mot de passe de votre compte de l'application MyDolphin Plus. Un compte qui n'utilise qu'un code à usage unique doit d'abord avoir un mot de passe : voir la documentation.",
+        "de": "Melden Sie sich mit E-Mail und Passwort Ihres MyDolphin-Plus-Kontos an. Ein Konto, das nur einen Einmalcode nutzt, braucht zuerst ein Passwort: siehe Dokumentation.",
+        "es": "Inicie sesión con el correo y la contraseña de su cuenta de la app MyDolphin Plus. Una cuenta que solo usa un código de un solo uso necesita antes una contraseña: vea la documentación."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/sh00t2kill/dolphin-robot#readme",
+          "label": {
+            "en": "Account setup (OTP accounts)",
+            "fr": "Préparer le compte (comptes OTP)",
+            "de": "Konto vorbereiten (OTP-Konten)",
+            "es": "Preparar la cuenta (cuentas OTP)"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "email",
+      "type": "string",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "key": "password",
+      "type": "secret",
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      }
     },
     {
-      "key": "unit",
+      "key": "clean_mode",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
+      "default": "regular",
+      "label": {
+        "en": "Default cleaning mode",
+        "fr": "Mode de nettoyage par défaut",
+        "de": "Standard-Reinigungsmodus",
+        "es": "Modo de limpieza por defecto"
+      },
+      "description": {
+        "en": "Used when the robot is switched on from Gladys.",
+        "fr": "Utilisé quand le robot est allumé depuis Gladys.",
+        "de": "Wird verwendet, wenn der Roboter über Gladys eingeschaltet wird.",
+        "es": "Se usa al encender el robot desde Gladys."
+      },
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "regular",
+          "label": {
+            "en": "Regular",
+            "fr": "Standard",
+            "de": "Standard",
+            "es": "Normal"
+          }
+        },
+        {
+          "value": "fast",
+          "label": {
+            "en": "Fast",
+            "fr": "Rapide",
+            "de": "Schnell",
+            "es": "Rápido"
+          }
+        },
+        {
+          "value": "floor",
+          "label": {
+            "en": "Floor only",
+            "fr": "Fond seulement",
+            "de": "Nur Boden",
+            "es": "Solo fondo"
+          }
+        },
+        {
+          "value": "water",
+          "label": {
+            "en": "Water line",
+            "fr": "Ligne d'eau",
+            "de": "Wasserlinie",
+            "es": "Línea de agua"
+          }
+        },
+        {
+          "value": "ultra",
+          "label": {
+            "en": "Ultra clean",
+            "fr": "Ultra",
+            "de": "Ultra",
+            "es": "Ultra"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
       "required": false,
-      "default": 300,
+      "default": 120,
       "min": 60,
-      "max": 3600
+      "max": 3600,
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often the robot status is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de l'état du robot, en secondes (une minute minimum).",
+        "de": "Wie oft der Roboterstatus gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se lee el estado del robot, en segundos (mínimo un minuto)."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "robot_state_changed",
+      "label": {
+        "en": "Robot state changed",
+        "fr": "État du robot modifié",
+        "de": "Roboterzustand geändert",
+        "es": "Estado del robot cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The robot started, stopped, waits or fails.",
+        "fr": "Le robot démarre, s’arrête, attend ou tombe en erreur.",
+        "de": "Der Roboter startet, stoppt, wartet oder hat einen Fehler.",
+        "es": "El robot arranca, se detiene, espera o falla."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Robot",
+            "fr": "Robot",
+            "de": "Roboter",
+            "es": "Robot"
+          }
         },
         {
-          "key": "target",
+          "key": "state",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêté",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            },
+            {
+              "value": "init",
+              "label": {
+                "en": "Starting",
+                "fr": "Démarrage",
+                "de": "Startet",
+                "es": "Iniciando"
+              }
+            },
+            {
+              "value": "cleaning",
+              "label": {
+                "en": "Cleaning",
+                "fr": "Nettoyage",
+                "de": "Reinigt",
+                "es": "Limpiando"
+              }
+            },
+            {
+              "value": "hold_delay",
+              "label": {
+                "en": "Waiting (delayed start)",
+                "fr": "En attente (départ différé)",
+                "de": "Wartet (verzögerter Start)",
+                "es": "En espera (inicio diferido)"
+              }
+            },
+            {
+              "value": "hold_weekly",
+              "label": {
+                "en": "Waiting (weekly schedule)",
+                "fr": "En attente (programme hebdo)",
+                "de": "Wartet (Wochenprogramm)",
+                "es": "En espera (programa semanal)"
+              }
+            },
+            {
+              "value": "programming",
+              "label": {
+                "en": "Programming",
+                "fr": "Programmation",
+                "de": "Programmierung",
+                "es": "Programación"
+              }
+            },
+            {
+              "value": "error",
+              "label": {
+                "en": "Error",
+                "fr": "Erreur",
+                "de": "Fehler",
+                "es": "Error"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "previous_state",
+          "type": "string",
+          "label": {
+            "en": "Previous state",
+            "fr": "État précédent",
+            "de": "Vorheriger Zustand",
+            "es": "Estado anterior"
+          }
+        },
+        {
+          "key": "clean_mode",
+          "type": "string",
+          "label": {
+            "en": "Cleaning mode",
+            "fr": "Mode de nettoyage",
+            "de": "Reinigungsmodus",
+            "es": "Modo de limpieza"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cleaning_finished",
+      "label": {
+        "en": "Cleaning finished",
+        "fr": "Nettoyage terminé",
+        "de": "Reinigung beendet",
+        "es": "Limpieza terminada"
+      },
+      "description": {
+        "en": "A cleaning cycle ended.",
+        "fr": "Un cycle de nettoyage vient de se terminer.",
+        "de": "Ein Reinigungszyklus ist beendet.",
+        "es": "Un ciclo de limpieza ha terminado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Robot",
+            "fr": "Robot",
+            "de": "Roboter",
+            "es": "Robot"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "clean_mode",
+          "type": "string",
+          "label": {
+            "en": "Cleaning mode",
+            "fr": "Mode de nettoyage",
+            "de": "Reinigungsmodus",
+            "es": "Modo de limpieza"
+          }
+        }
+      ]
+    },
+    {
+      "key": "robot_error",
+      "label": {
+        "en": "Robot error",
+        "fr": "Erreur du robot",
+        "de": "Roboterfehler",
+        "es": "Error del robot"
+      },
+      "description": {
+        "en": "The robot or its power supply reports an error code.",
+        "fr": "Le robot ou son alimentation signale un code d'erreur.",
+        "de": "Der Roboter oder sein Netzteil meldet einen Fehlercode.",
+        "es": "El robot o su fuente de alimentación informa un código de error."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Robot",
+            "fr": "Robot",
+            "de": "Roboter",
+            "es": "Robot"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "error_code",
+          "type": "number",
+          "label": {
+            "en": "Error code",
+            "fr": "Code d'erreur",
+            "de": "Fehlercode",
+            "es": "Código de error"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "start_cleaning",
+      "label": {
+        "en": "Start a cleaning cycle",
+        "fr": "Lancer un cycle de nettoyage",
+        "de": "Reinigungszyklus starten",
+        "es": "Iniciar un ciclo de limpieza"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Start the robot in the chosen cleaning mode.",
+        "fr": "Lance le robot dans le mode de nettoyage choisi.",
+        "de": "Startet den Roboter im gewählten Reinigungsmodus.",
+        "es": "Inicia el robot en el modo de limpieza elegido."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "mode",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Cleaning mode",
+            "fr": "Mode de nettoyage",
+            "de": "Reinigungsmodus",
+            "es": "Modo de limpieza"
+          },
+          "default": "regular",
+          "options": [
+            {
+              "value": "regular",
+              "label": {
+                "en": "Regular",
+                "fr": "Standard",
+                "de": "Standard",
+                "es": "Normal"
+              }
+            },
+            {
+              "value": "fast",
+              "label": {
+                "en": "Fast",
+                "fr": "Rapide",
+                "de": "Schnell",
+                "es": "Rápido"
+              }
+            },
+            {
+              "value": "floor",
+              "label": {
+                "en": "Floor only",
+                "fr": "Fond seulement",
+                "de": "Nur Boden",
+                "es": "Solo fondo"
+              }
+            },
+            {
+              "value": "water",
+              "label": {
+                "en": "Water line",
+                "fr": "Ligne d'eau",
+                "de": "Wasserlinie",
+                "es": "Línea de agua"
+              }
+            },
+            {
+              "value": "ultra",
+              "label": {
+                "en": "Ultra clean",
+                "fr": "Ultra",
+                "de": "Ultra",
+                "es": "Ultra"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "started",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Order sent",
+            "fr": "Ordre envoyé",
+            "de": "Befehl gesendet",
+            "es": "Orden enviada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stop_cleaning",
+      "label": {
+        "en": "Stop the robot",
+        "fr": "Arrêter le robot",
+        "de": "Roboter stoppen",
+        "es": "Detener el robot"
+      },
+      "description": {
+        "en": "Stop the current cleaning cycle.",
+        "fr": "Arrête le cycle de nettoyage en cours.",
+        "de": "Stoppt den laufenden Reinigungszyklus.",
+        "es": "Detiene el ciclo de limpieza en curso."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "stopped",
+          "type": "boolean",
+          "label": {
+            "en": "Order sent",
+            "fr": "Ordre envoyé",
+            "de": "Befehl gesendet",
+            "es": "Orden enviada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "pickup_robot",
+      "label": {
+        "en": "Bring the robot to the edge",
+        "fr": "Ramener le robot au bord",
+        "de": "Roboter zum Rand bringen",
+        "es": "Llevar el robot al borde"
+      },
+      "description": {
+        "en": "Pick-up mode: the robot comes to the edge to be lifted out.",
+        "fr": "Mode récupération : le robot vient au bord pour être sorti.",
+        "de": "Abholmodus: der Roboter kommt zum Rand, um herausgehoben zu werden.",
+        "es": "Modo recogida: el robot llega al borde para sacarlo."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "requested",
+          "type": "boolean",
+          "label": {
+            "en": "Order sent",
+            "fr": "Ordre envoyé",
+            "de": "Befehl gesendet",
+            "es": "Orden enviada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_status",
+      "label": {
+        "en": "Refresh the robot status",
+        "fr": "Rafraîchir l'état du robot",
+        "de": "Roboterstatus aktualisieren",
+        "es": "Actualizar el estado del robot"
+      },
+      "description": {
+        "en": "Read the robot status now.",
+        "fr": "Lit l'état du robot immédiatement.",
+        "de": "Liest den Roboterstatus sofort.",
+        "es": "Lee el estado del robot ahora."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          }
+        },
+        {
+          "key": "cleaning",
+          "type": "boolean",
+          "label": {
+            "en": "Cleaning",
+            "fr": "En nettoyage",
+            "de": "Reinigt",
+            "es": "Limpiando"
+          }
+        },
+        {
+          "key": "minutes_left",
+          "type": "number",
+          "label": {
+            "en": "Minutes left",
+            "fr": "Minutes restantes",
+            "de": "Restminuten",
+            "es": "Minutos restantes"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "robot_status",
+      "label": {
+        "en": "Pool robot",
+        "fr": "Robot de piscine",
+        "de": "Poolroboter",
+        "es": "Robot de piscina"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "State, mode and time left of the robot, with start, stop and pick-up buttons.",
+        "fr": "État, mode et temps restant du robot, avec boutons de lancement, d'arrêt et de récupération.",
+        "de": "Zustand, Modus und Restzeit des Roboters, mit Start-, Stopp- und Abholtasten.",
+        "es": "Estado, modo y tiempo restante del robot, con botones de inicio, parada y recogida."
       },
       "icon": "activity",
-      "action_timeout_seconds": 15
+      "action_timeout_seconds": 30
     }
   ]
 }
