@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - First version of the Maytronics Dolphin integration, created from the Gladys JavaScript template.
@@ -28,4 +30,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices (weather station, switch, light, plug, motion sensor, camera), their Open-Meteo driver, demo scene entries, widget, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-maytronics-dolphin/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-maytronics-dolphin/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-maytronics-dolphin/releases/tag/v1.1.0
